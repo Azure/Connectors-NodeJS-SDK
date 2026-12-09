@@ -1,5 +1,6 @@
 // Copyright (c) Microsoft Corporation.  All rights reserved.
 
+import * as fs from "node:fs";
 import {
     availableConnectors,
     ArmClient,
@@ -35,8 +36,8 @@ describe("availableConnectors", () => {
         }
     });
 
-    it("should contain exactly 103 connectors", () => {
-        expect(availableConnectors).toHaveLength(103);
+    it("should contain all original and additive connectors", () => {
+        expect(availableConnectors).toHaveLength(103 + (JSON.parse(fs.readFileSync("catalog-addition.manifest.json", "utf8")) as { connectors: unknown[] }).connectors.length);
     });
 
     it("should include all ConnectorNames values", () => {
