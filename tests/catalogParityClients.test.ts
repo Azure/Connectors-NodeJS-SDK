@@ -73,12 +73,16 @@ describe("new catalog clients", () => {
         expect(cjs).toBe(clientName);
     });
 
-    it("keeps all 103 manifest APIs in both registries without duplicates", () => {
+    it("keeps the original and additive manifest APIs in both registries without duplicates", () => {
         const manifest = JSON.parse(fs.readFileSync("generation.manifest.json", "utf8")) as {
             connectors: Array<{ apiName: string }>;
         };
-        const apiIds = manifest.connectors.map(connector => connector.apiName).sort();
-        expect(apiIds).toHaveLength(103);
+        const addition = JSON.parse(fs.readFileSync("catalog-addition.manifest.json", "utf8")) as {
+            connectors: Array<{ apiName: string }>;
+        };
+        expect(manifest.connectors).toHaveLength(103);
+        const apiIds = [...manifest.connectors, ...addition.connectors].map(connector => connector.apiName).sort();
+        expect(apiIds).toHaveLength(103 + addition.connectors.length);
         expect(new Set(apiIds).size).toBe(103);
         expect([...availableConnectors].sort()).toEqual(apiIds);
         expect(Object.values(ConnectorNames).sort()).toEqual(apiIds);

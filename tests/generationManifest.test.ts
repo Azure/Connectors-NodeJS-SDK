@@ -10,6 +10,7 @@ import * as path from "node:path";
 
 const RepositoryRoot = process.cwd();
 const ManifestPath = path.join(RepositoryRoot, "generation.manifest.json");
+const AdditionPath = path.join(RepositoryRoot, "catalog-addition.manifest.json");
 const GenerationGuidePath = path.join(RepositoryRoot, "GENERATION.md");
 
 /**
@@ -474,7 +475,15 @@ describe("generation.manifest.json provenance", () => {
         expect(manifest.refresh.sharedFiles.map(file => file.outputFile).sort()).toEqual([
             "src/generated/ManagedConnectors.ts", "src/generated/connectorNames.ts", "src/generated/index.ts",
         ]);
-        for (const file of manifest.refresh.sharedFiles) {
+        // The historical live refresh hashes remain immutable. The additive replay records
+        // the hashes of the currently committed, merged auxiliary registries separately.
+        const addition = JSON.parse(fs.readFileSync(AdditionPath, "utf8")) as {
+            sharedFiles: Array<{ outputFile: string; outputSha256: string }>;
+        };
+        expect(addition.sharedFiles.map(file => file.outputFile).sort()).toEqual(
+            manifest.refresh.sharedFiles.map(file => file.outputFile).sort(),
+        );
+        for (const file of addition.sharedFiles) {
             expect(computeCanonicalTextSha256(file.outputFile)).toBe(file.outputSha256);
         }
     });
@@ -689,7 +698,10 @@ describe("generation.manifest.json provenance", () => {
     );
 
     it("should be a bijection between manifest connectors and generated *Extensions.ts files", () => {
-        const manifestOutputFiles = manifest.connectors
+        const addition = JSON.parse(fs.readFileSync(AdditionPath, "utf8")) as {
+            connectors: Array<{ outputFile: string }>;
+        };
+        const manifestOutputFiles = [...manifest.connectors, ...addition.connectors]
             .map(connector => connector.outputFile)
             .sort();
         const generatedExtensionFiles = fs
@@ -699,6 +711,44 @@ describe("generation.manifest.json provenance", () => {
             .sort();
 
         expect(manifestOutputFiles).toEqual(generatedExtensionFiles);
+    });
+
+    it("verifies each additive snapshot client's provenance and exact committed output", () => {
+        const addition = JSON.parse(fs.readFileSync(AdditionPath, "utf8")) as {
+            schemaVersion: number;
+            status: string;
+            source: { inventorySha256: string; captureManifestSha256: string; generatorCommit: string };
+            scope: { requested: number; generated: number; included: number; noGeneratedClient: string[];
+                excludedByPublicationScreenCount: number; excludedForGeneratorTypecheck: string[];
+                excludedForVerifiedSiblingContractDefectCount: number };
+            connectors: Array<{ apiName: string; outputFile: string; swaggerInputSha256: string; outputSha256: string }>;
+        };
+        expect(addition.schemaVersion).toBe(1);
+        expect(addition.status).toBe("snapshot-replay-not-independent-live-validation");
+        expect(addition.source.generatorCommit).toBe("656f67eb80da002f2de7d9e67a395dd9ef62d23e");
+        expect(addition.source.inventorySha256).toBe("6a546a6cad77f004d5bf5d9743a32e344510c33679e1f954b88ebc2ae328d995");
+        expect(addition.source.captureManifestSha256).toBe("9d0d3535c03f38ac3bd0b72b39a455e838685117f58afd4f7f1e147c09d770f4");
+        expect(addition.scope.requested).toBe(1439);
+        expect(addition.scope.generated).toBe(addition.scope.included +
+            addition.scope.excludedByPublicationScreenCount + addition.scope.excludedForGeneratorTypecheck.length +
+            addition.scope.excludedForVerifiedSiblingContractDefectCount);
+        expect(addition.scope.requested).toBe(addition.scope.generated + addition.scope.noGeneratedClient.length);
+        expect(addition.connectors).toHaveLength(addition.scope.included);
+        const existingIds = new Set(manifest.connectors.map(connector => connector.apiName));
+        const additions = new Set<string>();
+        for (const connector of addition.connectors) {
+            expect(existingIds.has(connector.apiName)).toBe(false);
+            expect(additions.has(connector.apiName)).toBe(false);
+            additions.add(connector.apiName);
+            expect(connector.swaggerInputSha256).toMatch(/^[a-f0-9]{64}$/);
+            expect(connector.outputSha256).toMatch(/^[a-f0-9]{64}$/);
+            expect(computeCanonicalTextSha256(connector.outputFile)).toBe(connector.outputSha256);
+        }
+        for (const excluded of [...addition.scope.noGeneratedClient,
+            ...addition.scope.excludedForGeneratorTypecheck]) {
+            expect(additions.has(excluded)).toBe(false);
+            expect(existingIds.has(excluded)).toBe(false);
+        }
     });
 
     it("should match dropped and kept trigger routes to the pinned swagger snapshots", () => {

@@ -1,5 +1,6 @@
 // Copyright (c) Microsoft Corporation.  All rights reserved.
 
+import * as fs from "node:fs";
 import { ConnectorNames, ConnectorName } from "../src/generated/connectorNames.ts";
 
 describe("ConnectorNames", () => {
@@ -87,9 +88,9 @@ describe("ConnectorNames", () => {
         expect(ConnectorNames.Rss).toBe("rss");
     });
 
-    it("should contain exactly 103 connector entries", () => {
+    it("should contain all original and additive connector entries", () => {
         const keys = Object.keys(ConnectorNames);
-        expect(keys).toHaveLength(103);
+        expect(keys).toHaveLength(103 + (JSON.parse(fs.readFileSync("catalog-addition.manifest.json", "utf8")) as { connectors: unknown[] }).connectors.length);
     });
 
     it("should have all values as lowercase strings", () => {
