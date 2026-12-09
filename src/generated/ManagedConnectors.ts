@@ -708,7 +708,6 @@ export const availableConnectors: string[] = [
     "highq",
     "highspotforsalescopi",
     "highspotmcptestjan20",
-    "hipchat",
     "hithorizons",
     "hivecpqproductconfig",
     "holopin",
@@ -874,9 +873,6 @@ export const availableConnectors: string[] = [
     "livetilesbots",
     "lnkbio",
     "loginllamaip",
-    "loopio",
-    "loopioeu",
-    "loopioint01",
     "loripsumip",
     "lseg",
     "lucidmcpserver",
@@ -1124,7 +1120,6 @@ export const availableConnectors: string[] = [
     "pokeapicore",
     "pokeapiworld",
     "polarispsa",
-    "polydoc",
     "polygon",
     "postgresql",
     "postmanip",
@@ -1158,7 +1153,6 @@ export const availableConnectors: string[] = [
     "pushtodisplay",
     "qdrant",
     "qrstuff",
-    "quickbaseip",
     "quickchartip",
     "quire3",
     "rainbird",
@@ -2272,7 +2266,6 @@ export { HighgearworkflowClient } from './HighgearworkflowExtensions.ts';
 export { HighqClient } from './HighqExtensions.ts';
 export { HighspotforsalescopiClient } from './HighspotforsalescopiExtensions.ts';
 export { Highspotmcptestjan20Client } from './Highspotmcptestjan20Extensions.ts';
-export { HipchatClient } from './HipchatExtensions.ts';
 export { HithorizonsClient } from './HithorizonsExtensions.ts';
 export { HivecpqproductconfigClient } from './HivecpqproductconfigExtensions.ts';
 export { HolopinClient } from './HolopinExtensions.ts';
@@ -2431,9 +2424,6 @@ export { LivechatClient } from './LivechatExtensions.ts';
 export { LivetilesbotsClient } from './LivetilesbotsExtensions.ts';
 export { LnkbioClient } from './LnkbioExtensions.ts';
 export { LoginllamaipClient } from './LoginllamaipExtensions.ts';
-export { LoopioClient } from './LoopioExtensions.ts';
-export { LoopioeuClient } from './LoopioeuExtensions.ts';
-export { Loopioint01Client } from './Loopioint01Extensions.ts';
 export { LoripsumipClient } from './LoripsumipExtensions.ts';
 export { LsegClient } from './LsegExtensions.ts';
 export { LucidmcpserverClient } from './LucidmcpserverExtensions.ts';
@@ -2660,7 +2650,6 @@ export { PokaClient } from './PokaExtensions.ts';
 export { PokeapicoreClient } from './PokeapicoreExtensions.ts';
 export { PokeapiworldClient } from './PokeapiworldExtensions.ts';
 export { PolarispsaClient } from './PolarispsaExtensions.ts';
-export { PolydocClient } from './PolydocExtensions.ts';
 export { PolygonClient } from './PolygonExtensions.ts';
 export { PostgresqlClient } from './PostgresqlExtensions.ts';
 export { PostmanipClient } from './PostmanipExtensions.ts';
@@ -2692,7 +2681,6 @@ export { PushoveripClient } from './PushoveripExtensions.ts';
 export { PushtodisplayClient } from './PushtodisplayExtensions.ts';
 export { QdrantClient } from './QdrantExtensions.ts';
 export { QrstuffClient } from './QrstuffExtensions.ts';
-export { QuickbaseipClient } from './QuickbaseipExtensions.ts';
 export { QuickchartipClient } from './QuickchartipExtensions.ts';
 export { Quire3Client } from './Quire3Extensions.ts';
 export { RainbirdClient } from './RainbirdExtensions.ts';

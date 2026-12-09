@@ -12,7 +12,7 @@
   "scope": {
     "requested": 1439,
     "generated": 1430,
-    "included": 1394,
+    "included": 1388,
     "noGeneratedClient": [
       "azureopenai",
       "documentscorepackapi",
@@ -40,6 +40,14 @@
       "timeneye",
       "workstemau",
       "workstemhk"
+    ],
+    "excludedForGeneratorDocs": [
+      "hipchat",
+      "loopio",
+      "loopioeu",
+      "loopioint01",
+      "polydoc",
+      "quickbaseip"
     ]
   },
   "connectors": [
@@ -3404,12 +3412,6 @@
       "outputSha256": "469b69236f06a3ed39a22d7d224e45d2152c0cb6944ef1bbdaf110b1ba8f467c"
     },
     {
-      "apiName": "hipchat",
-      "outputFile": "src/generated/HipchatExtensions.ts",
-      "swaggerInputSha256": "69daabe20ce83ea1fb83f7629226afee5c7f8171ada896a72306461cefc6b159",
-      "outputSha256": "990ba8011cc9f7b3b5d69bd2af500d550c3e5162f764595489a4b777994a3a25"
-    },
-    {
       "apiName": "hithorizons",
       "outputFile": "src/generated/HithorizonsExtensions.ts",
       "swaggerInputSha256": "70e2d0368c5d969fb6c73e1fb78d9d9263ebb4e1ac6b7019f29540c9a7743042",
@@ -4356,24 +4358,6 @@
       "outputFile": "src/generated/LoginllamaipExtensions.ts",
       "swaggerInputSha256": "57a5e75289f21d25e71d9fbf1bb1e90b07cd2f912e666ef41de9c5cab3c3b6ef",
       "outputSha256": "382630d92edfccc14a7dca1eba3f60c3eee017e3bf60aa1527e27d44357abd01"
-    },
-    {
-      "apiName": "loopio",
-      "outputFile": "src/generated/LoopioExtensions.ts",
-      "swaggerInputSha256": "364ea26b88c7a8dd5a3c71d873ab6d5467c1be19a855251c8f63493774091599",
-      "outputSha256": "25330ad7d0078fc5b54b76af53a9bcab96f2c94a6f657a1f72a180c77211b0ad"
-    },
-    {
-      "apiName": "loopioeu",
-      "outputFile": "src/generated/LoopioeuExtensions.ts",
-      "swaggerInputSha256": "017a3013e89a5faee228f9a1c0aeb9363dc7ac6c266b3a1a9524d8c6089d0927",
-      "outputSha256": "e48856157cdd4f18a1f05da7f5ab13b41baf1bd8de85faa662e6021af40527d6"
-    },
-    {
-      "apiName": "loopioint01",
-      "outputFile": "src/generated/Loopioint01Extensions.ts",
-      "swaggerInputSha256": "45e3d839b8fac12cb626a5a8b597d6f735154e570b6a5f26a0d69af60e109d0d",
-      "outputSha256": "f0fc58bcb6307de42f4235abf72fc139b667e9f0b464736bb92258ad866034a3"
     },
     {
       "apiName": "loripsumip",
@@ -5732,12 +5716,6 @@
       "outputSha256": "ead30b3d77137965ebee447e187bbca1a47923acee9f8797b722b4f07c3cec30"
     },
     {
-      "apiName": "polydoc",
-      "outputFile": "src/generated/PolydocExtensions.ts",
-      "swaggerInputSha256": "b3d07a8bcd4cb83ddf87a99aad2565d62018a9d87938929b6574d6cfbbc2e0f7",
-      "outputSha256": "ed60a163ed77b5be53a603bdc68df900fe14b07f0df9db4cef629ec1b407dec4"
-    },
-    {
       "apiName": "polygon",
       "outputFile": "src/generated/PolygonExtensions.ts",
       "swaggerInputSha256": "bcc2170b769fdb2845e8057fca5497cdb2646780d3765428a113c4cee0c3b44d",
@@ -5922,12 +5900,6 @@
       "outputFile": "src/generated/QrstuffExtensions.ts",
       "swaggerInputSha256": "7aa90699f06aa9c9e156b1c0824c1f6dfe71b481e625abc8d43d920c6deaf6b0",
       "outputSha256": "5aae165e0da91e672d4fc0fb48c58ed38e4222383e98f33fe60266fe543560e3"
-    },
-    {
-      "apiName": "quickbaseip",
-      "outputFile": "src/generated/QuickbaseipExtensions.ts",
-      "swaggerInputSha256": "cf897168e1e0d882c2336a55f6e3974d00d7f427b3f44d0e3c4fd05b9bafe759",
-      "outputSha256": "98ea1b0d37cafedc3cc4d7e9a19ca6d3b66e54a9b1c084c5caaab753a065904c"
     },
     {
       "apiName": "quickchartip",
@@ -8411,15 +8383,15 @@
   "sharedFiles": [
     {
       "outputFile": "src/generated/ManagedConnectors.ts",
-      "outputSha256": "26e8b45e90e03be28b435335d0e4498afedf7093b26f0bf59a214dedc1853053"
+      "outputSha256": "f5f0a04f90d6b68ceae7c72d9f2d0c4f0956efbc28533403fb0ed7c58bfc6e03"
     },
     {
       "outputFile": "src/generated/connectorNames.ts",
-      "outputSha256": "d5663cbfe19805dfeb1b3d148e2be33450cc0127a25b62fb537deae4a06044f3"
+      "outputSha256": "5264890573a2f2ec664b7ba489afd8489d9cc35e82c4ee89a808684731575e54"
     },
     {
       "outputFile": "src/generated/index.ts",
-      "outputSha256": "7b5ec934d2ce2b26f2cbd6da31fa58fc40d437ef113298b0d2e5e4f0bbcfa8d5"
+      "outputSha256": "307d167e9c0bdc9dd9c1bb32a066130baf62872e55aa029724792b2c2377bdf5"
     }
   ]
 }

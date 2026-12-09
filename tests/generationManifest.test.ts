@@ -719,7 +719,7 @@ describe("generation.manifest.json provenance", () => {
             status: string;
             source: { inventorySha256: string; captureManifestSha256: string; generatorCommit: string };
             scope: { requested: number; generated: number; included: number; noGeneratedClient: string[];
-                excludedByPublicationScreenCount: number; excludedForGeneratorTypecheck: string[]; excludedForGeneratorSurface: string[];
+                excludedByPublicationScreenCount: number; excludedForGeneratorTypecheck: string[]; excludedForGeneratorSurface: string[]; excludedForGeneratorDocs: string[];
                 excludedForVerifiedSiblingContractDefectCount: number };
             connectors: Array<{ apiName: string; outputFile: string; swaggerInputSha256: string; outputSha256: string }>;
         };
@@ -731,7 +731,8 @@ describe("generation.manifest.json provenance", () => {
         expect(addition.scope.requested).toBe(1439);
         expect(addition.scope.generated).toBe(addition.scope.included +
             addition.scope.excludedByPublicationScreenCount + addition.scope.excludedForGeneratorTypecheck.length +
-            addition.scope.excludedForVerifiedSiblingContractDefectCount + addition.scope.excludedForGeneratorSurface.length);
+            addition.scope.excludedForVerifiedSiblingContractDefectCount + addition.scope.excludedForGeneratorSurface.length +
+            addition.scope.excludedForGeneratorDocs.length);
         expect(addition.scope.requested).toBe(addition.scope.generated + addition.scope.noGeneratedClient.length);
         expect(addition.connectors).toHaveLength(addition.scope.included);
         const existingIds = new Set(manifest.connectors.map(connector => connector.apiName));
@@ -745,7 +746,8 @@ describe("generation.manifest.json provenance", () => {
             expect(computeCanonicalTextSha256(connector.outputFile)).toBe(connector.outputSha256);
         }
         for (const excluded of [...addition.scope.noGeneratedClient,
-            ...addition.scope.excludedForGeneratorTypecheck, ...addition.scope.excludedForGeneratorSurface]) {
+            ...addition.scope.excludedForGeneratorTypecheck, ...addition.scope.excludedForGeneratorSurface,
+            ...addition.scope.excludedForGeneratorDocs]) {
             expect(additions.has(excluded)).toBe(false);
             expect(existingIds.has(excluded)).toBe(false);
         }
