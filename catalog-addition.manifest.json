@@ -12,7 +12,7 @@
   "scope": {
     "requested": 1439,
     "generated": 1430,
-    "included": 1402,
+    "included": 1394,
     "noGeneratedClient": [
       "azureopenai",
       "documentscorepackapi",
@@ -30,7 +30,17 @@
       "toggltrack"
     ],
     "excludedByPublicationScreenCount": 14,
-    "excludedForVerifiedSiblingContractDefectCount": 11
+    "excludedForVerifiedSiblingContractDefectCount": 11,
+    "excludedForGeneratorSurface": [
+      "actsoft",
+      "coupaip",
+      "dimeschedulerv2",
+      "imprezian",
+      "libreborip",
+      "timeneye",
+      "workstemau",
+      "workstemhk"
+    ]
   },
   "connectors": [
     {
@@ -188,12 +198,6 @@
       "outputFile": "src/generated/ActivityinfoExtensions.ts",
       "swaggerInputSha256": "0ca3cb5fe8d06d94feb4c2417f0b800823b7986750b4890a306d862c1b3d1455",
       "outputSha256": "8c09a115eb76f8edf3258f7614393eab3776b92a11f34961eb127676ed7849c0"
-    },
-    {
-      "apiName": "actsoft",
-      "outputFile": "src/generated/ActsoftExtensions.ts",
-      "swaggerInputSha256": "5a1e3e5305c91f99b1012f444cda9312b50abd8c82c5be5786d572664b4c0682",
-      "outputSha256": "8ba9efbae6a329f1ede02fc522379e10905ced83562bbaa14a4d8e9b431ad426"
     },
     {
       "apiName": "acumatica",
@@ -1828,12 +1832,6 @@
       "outputSha256": "80fb6e604f2330499b050d455abfbdaf44389a132603f1fe2b9751732e3219b2"
     },
     {
-      "apiName": "coupaip",
-      "outputFile": "src/generated/CoupaipExtensions.ts",
-      "swaggerInputSha256": "0a3b428d876c010845219ae01aace290643b18ccb06ee7da88e2fd0afb5db15a",
-      "outputSha256": "a8503494e6ccb94a7453977ceab5b067289e536010cea73ee774d324ac63b392"
-    },
-    {
       "apiName": "courierip",
       "outputFile": "src/generated/CourieripExtensions.ts",
       "swaggerInputSha256": "7d8594e0e796d03dc986a9089b8df10948a982bf9240d1d1ecae8c77991babab",
@@ -2198,12 +2196,6 @@
       "outputFile": "src/generated/DimeschedulerExtensions.ts",
       "swaggerInputSha256": "ee411f4719fee284b34e7a3db27158417c50ee78ce306112645d7b4fa2b56d32",
       "outputSha256": "a69a97ae49f0a1895542a77f833f7963c76f1791c7498fdb14fb8f3d505a9ecb"
-    },
-    {
-      "apiName": "dimeschedulerv2",
-      "outputFile": "src/generated/Dimeschedulerv2Extensions.ts",
-      "swaggerInputSha256": "2f81d0bc56c575d8eeb7e19e8a8a664b29e6f3bf2c8bef9761fe85362bc38303",
-      "outputSha256": "6a220a24561bd86e41d840139db31d4eb1eacb50e18358f8c93541c681c5368c"
     },
     {
       "apiName": "discordip",
@@ -3754,12 +3746,6 @@
       "outputSha256": "87746042fbe960ef298a4cf9f597887ef82b80ceb518c3adf32fcbbb8d1c4eec"
     },
     {
-      "apiName": "imprezian",
-      "outputFile": "src/generated/ImprezianExtensions.ts",
-      "swaggerInputSha256": "afcbbc56e59d4ab53da64751a5e936849a55658d91aca4b66df2af3ed818f9e9",
-      "outputSha256": "f721ea8feabed161f315b03e0a83024b1b05ed4f72f9beac0026a322a2986a37"
-    },
-    {
       "apiName": "indaadhaarnm",
       "outputFile": "src/generated/IndaadhaarnmExtensions.ts",
       "swaggerInputSha256": "120811c0271d3eea55e95d999a65f90ec789ae36b27f7ee3890b2bcc965d36aa",
@@ -4304,12 +4290,6 @@
       "outputFile": "src/generated/LibraryofcongressipExtensions.ts",
       "swaggerInputSha256": "b8cf7027ca7b240fbb2c6f9a0d3af09adc3d50d95d5dd98398285286a97e9d8f",
       "outputSha256": "a11f7585d0ee87c2d3c9188779a28b8e5534a2da939d7e5781a80c143b513564"
-    },
-    {
-      "apiName": "libreborip",
-      "outputFile": "src/generated/LibreboripExtensions.ts",
-      "swaggerInputSha256": "fdacb614246bd93d47ab545a1af9f43fae0a396cb7dc55f20fbc4300b24b7a24",
-      "outputSha256": "e6ff5d92a3244e828babfc700dd85fe47553292da0fa901c31210ba0f8d2b1d9"
     },
     {
       "apiName": "lifx",
@@ -7456,12 +7436,6 @@
       "outputSha256": "23891d5b02f3dc00e0d5a86f212d41480708c165ab5be42439b16a0fcd4bde7a"
     },
     {
-      "apiName": "timeneye",
-      "outputFile": "src/generated/TimeneyeExtensions.ts",
-      "swaggerInputSha256": "ad5f1eb45f931536d6a19bb980276bd43253a7e8943e95835abe62fa3955930f",
-      "outputSha256": "3d2d43768b3fb3ed01b329034621c4366889705ea0df4feb0aea5a8ac2941708"
-    },
-    {
       "apiName": "tldrip",
       "outputFile": "src/generated/TldripExtensions.ts",
       "swaggerInputSha256": "ca184df5dc2f2867a7d071661a445455bebbc8913360262a8a477f9e2d3f3d79",
@@ -8170,18 +8144,6 @@
       "outputSha256": "71b9a048a5ce8bbc3adcdb64f40fa1dba157e87a3aed7096f102366c0e2b85ce"
     },
     {
-      "apiName": "workstemau",
-      "outputFile": "src/generated/WorkstemauExtensions.ts",
-      "swaggerInputSha256": "64b2b4e02d2f2509258b51f5a4914f9964ab80e8d4c2c7bbd08b59e4346ac872",
-      "outputSha256": "ccafb1dfa06f58df97addb6ba2e1ed9f0b097d1011667e5d21985dbccc3a5a4e"
-    },
-    {
-      "apiName": "workstemhk",
-      "outputFile": "src/generated/WorkstemhkExtensions.ts",
-      "swaggerInputSha256": "40c1015bca6a264c3000ba5dd22d58a57678010949f47b9fdeb349c5ba641a8d",
-      "outputSha256": "e2fbe5eaddc47dfb82039e0bce70c1e80cea8efd0412a199ce92b761a2547ef9"
-    },
-    {
       "apiName": "worldtimeip",
       "outputFile": "src/generated/WorldtimeipExtensions.ts",
       "swaggerInputSha256": "a4fb680fb48e662add835e6ffc7b53c5773d11e787c8df2370eea436b1c6b0d8",
@@ -8449,15 +8411,15 @@
   "sharedFiles": [
     {
       "outputFile": "src/generated/ManagedConnectors.ts",
-      "outputSha256": "6e33db193638e89e61785bfef7bbc91a4b87f51c8dd6c9b9b69f592caf1c6024"
+      "outputSha256": "26e8b45e90e03be28b435335d0e4498afedf7093b26f0bf59a214dedc1853053"
     },
     {
       "outputFile": "src/generated/connectorNames.ts",
-      "outputSha256": "1416d32b0a6dc857cfe2e176bddb3d7e68bbe075a03de9eff812ee6c9faadfa4"
+      "outputSha256": "d5663cbfe19805dfeb1b3d148e2be33450cc0127a25b62fb537deae4a06044f3"
     },
     {
       "outputFile": "src/generated/index.ts",
-      "outputSha256": "0019a00618a984a3b23a5c7315414851903070b5d546281c4b080c03e803393e"
+      "outputSha256": "7b5ec934d2ce2b26f2cbd6da31fa58fc40d437ef113298b0d2e5e4f0bbcfa8d5"
     }
   ]
 }

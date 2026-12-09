@@ -136,7 +136,6 @@ export const availableConnectors: string[] = [
     "acssmsevents",
     "act",
     "activityinfo",
-    "actsoft",
     "acumatica",
     "adobecreativecloud",
     "adobeexperiencemanag",
@@ -427,7 +426,6 @@ export const availableConnectors: string[] = [
     "corptaxsandbox",
     "cortellisregulatorymcp",
     "cosmobot",
-    "coupaip",
     "courierip",
     "courtlistener",
     "coveo",
@@ -491,7 +489,6 @@ export const availableConnectors: string[] = [
     "digileanconnect",
     "digitalhumaniip",
     "dimescheduler",
-    "dimeschedulerv2",
     "discordip",
     "disqus",
     "docjuris",
@@ -769,7 +766,6 @@ export const availableConnectors: string[] = [
     "imis",
     "impexium",
     "impower",
-    "imprezian",
     "indaadhaarnm",
     "indfacematch",
     "indinsurance",
@@ -867,7 +863,6 @@ export const availableConnectors: string[] = [
     "lexoffice",
     "lexpowersign",
     "libraryofcongressip",
-    "libreborip",
     "lifx",
     "linemessageip",
     "linkedinv2",
@@ -1435,7 +1430,6 @@ export const availableConnectors: string[] = [
     "timeapi",
     "timeghost",
     "timemachine",
-    "timeneye",
     "tldrip",
     "tly",
     "todayinhistoryip",
@@ -1565,8 +1559,6 @@ export const availableConnectors: string[] = [
     "workmobile",
     "workpoint",
     "workpoint365mcp",
-    "workstemau",
-    "workstemhk",
     "worldtimeip",
     "worldwideholidaysip",
     "wpconnectrforwordpre",
@@ -1746,7 +1738,6 @@ export { AcsidentityClient } from './AcsidentityExtensions.ts';
 export { AcssmseventsClient } from './AcssmseventsExtensions.ts';
 export { ActClient } from './ActExtensions.ts';
 export { ActivityinfoClient } from './ActivityinfoExtensions.ts';
-export { ActsoftClient } from './ActsoftExtensions.ts';
 export { AcumaticaClient } from './AcumaticaExtensions.ts';
 export { AdobecreativecloudClient } from './AdobecreativecloudExtensions.ts';
 export { AdobeexperiencemanagClient } from './AdobeexperiencemanagExtensions.ts';
@@ -2019,7 +2010,6 @@ export { CorporatebuzzwordipClient } from './CorporatebuzzwordipExtensions.ts';
 export { CorptaxsandboxClient } from './CorptaxsandboxExtensions.ts';
 export { CortellisregulatorymcpClient } from './CortellisregulatorymcpExtensions.ts';
 export { CosmobotClient } from './CosmobotExtensions.ts';
-export { CoupaipClient } from './CoupaipExtensions.ts';
 export { CourieripClient } from './CourieripExtensions.ts';
 export { CourtlistenerClient } from './CourtlistenerExtensions.ts';
 export { CoveoClient } from './CoveoExtensions.ts';
@@ -2081,7 +2071,6 @@ export { DigidatesipClient } from './DigidatesipExtensions.ts';
 export { DigileanconnectClient } from './DigileanconnectExtensions.ts';
 export { DigitalhumaniipClient } from './DigitalhumaniipExtensions.ts';
 export { DimeschedulerClient } from './DimeschedulerExtensions.ts';
-export { Dimeschedulerv2Client } from './Dimeschedulerv2Extensions.ts';
 export { DiscordipClient } from './DiscordipExtensions.ts';
 export { DisqusClient } from './DisqusExtensions.ts';
 export { DocjurisClient } from './DocjurisExtensions.ts';
@@ -2340,7 +2329,6 @@ export { ImanagetrackerClient } from './ImanagetrackerExtensions.ts';
 export { ImanageworkmcpClient } from './ImanageworkmcpExtensions.ts';
 export { ImisClient } from './ImisExtensions.ts';
 export { ImpowerClient } from './ImpowerExtensions.ts';
-export { ImprezianClient } from './ImprezianExtensions.ts';
 export { IndaadhaarnmClient } from './IndaadhaarnmExtensions.ts';
 export { IndfacematchClient } from './IndfacematchExtensions.ts';
 export { IndinsuranceClient } from './IndinsuranceExtensions.ts';
@@ -2432,7 +2420,6 @@ export { LexicaipClient } from './LexicaipExtensions.ts';
 export { LexofficeClient } from './LexofficeExtensions.ts';
 export { LexpowersignClient } from './LexpowersignExtensions.ts';
 export { LibraryofcongressipClient } from './LibraryofcongressipExtensions.ts';
-export { LibreboripClient } from './LibreboripExtensions.ts';
 export { LifxClient } from './LifxExtensions.ts';
 export { LinemessageipClient } from './LinemessageipExtensions.ts';
 export { Linkedinv2Client } from './Linkedinv2Extensions.ts';
@@ -2957,7 +2944,6 @@ export { TilkeeClient } from './TilkeeExtensions.ts';
 export { TimeapiClient } from './TimeapiExtensions.ts';
 export { TimeghostClient } from './TimeghostExtensions.ts';
 export { TimemachineClient } from './TimemachineExtensions.ts';
-export { TimeneyeClient } from './TimeneyeExtensions.ts';
 export { TldripClient } from './TldripExtensions.ts';
 export { TlyClient } from './TlyExtensions.ts';
 export { TodayinhistoryipClient } from './TodayinhistoryipExtensions.ts';
@@ -3076,8 +3062,6 @@ export { WorkiqsharepointClient } from './WorkiqsharepointExtensions.ts';
 export { WorkmobileClient } from './WorkmobileExtensions.ts';
 export { WorkpointClient } from './WorkpointExtensions.ts';
 export { Workpoint365mcpClient } from './Workpoint365mcpExtensions.ts';
-export { WorkstemauClient } from './WorkstemauExtensions.ts';
-export { WorkstemhkClient } from './WorkstemhkExtensions.ts';
 export { WorldtimeipClient } from './WorldtimeipExtensions.ts';
 export { WorldwideholidaysipClient } from './WorldwideholidaysipExtensions.ts';
 export { WpconnectrforwordpreClient } from './WpconnectrforwordpreExtensions.ts';

@@ -83,7 +83,7 @@ describe("new catalog clients", () => {
         expect(manifest.connectors).toHaveLength(103);
         const apiIds = [...manifest.connectors, ...addition.connectors].map(connector => connector.apiName).sort();
         expect(apiIds).toHaveLength(103 + addition.connectors.length);
-        expect(new Set(apiIds).size).toBe(103);
+        expect(new Set(apiIds).size).toBe(apiIds.length);
         expect([...availableConnectors].sort()).toEqual(apiIds);
         expect(Object.values(ConnectorNames).sort()).toEqual(apiIds);
     });

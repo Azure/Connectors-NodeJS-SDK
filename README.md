@@ -29,7 +29,7 @@ Azure provides a rich ecosystem of [managed connectors](https://learn.microsoft.
 
 > **Note:** This is the Node.js SDK. A [Python SDK](https://github.com/Azure/Connectors-Python-SDK) and [.NET SDK](https://github.com/Azure/Connectors-NET-SDK) are also available.
 
-The unreleased catalog addition adds 1,402 clients to the existing 103 without changing their public symbols. Its [snapshot provenance](catalog-addition.manifest.json) records the verified source and generated-file hashes; the replay is not an independent live metadata refresh. Nine inputs produced no client, 14 were excluded by the publication screen, and three were excluded for generator/type-check failures, and 11 for verified sibling contract defects.
+The unreleased catalog addition adds 1,394 clients to the existing 103 without changing their public symbols. Its [snapshot provenance](catalog-addition.manifest.json) records the verified source and generated-file hashes; the replay is not an independent live metadata refresh. Nine inputs produced no client, 14 were excluded by the publication screen, and three were excluded for generator/type-check failures, eight for generated-surface failures, and 11 for verified sibling contract defects.
 
 ## Preview migration notes
 

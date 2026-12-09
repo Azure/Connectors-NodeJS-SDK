@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Add 1,402 generated TypeScript connector clients, models, and trigger operations from the verified offline input scope of [.NET catalog PR #322](https://github.com/Azure/Connectors-NET-SDK/pull/322). Existing clients and public symbols remain available. This snapshot replay is not independent live-service validation; see `catalog-addition.manifest.json` for per-client hashes and excluded inputs.
+- Add 1,394 generated TypeScript connector clients, models, and trigger operations from the verified offline input scope of [.NET catalog PR #322](https://github.com/Azure/Connectors-NET-SDK/pull/322). Existing clients and public symbols remain available. This snapshot replay is not independent live-service validation; see `catalog-addition.manifest.json` for per-client hashes and excluded inputs.
 
 ## [1.0.0] - 2026-11-16
 
