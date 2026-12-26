@@ -21,6 +21,11 @@ npm install
 npm run build
 ```
 
+The SDK build and type checks call the TypeScript 7 compiler in
+`@typescript/native` directly because the TypeScript 6 dependency can also
+provide a `tsc` executable. Jest, ESLint, TypeDoc, and scripts that import
+`typescript` use the TypeScript 6 compatibility package for its compiler API.
+
 ### Running Tests
 
 ```bash
