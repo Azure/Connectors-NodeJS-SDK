@@ -32,13 +32,13 @@
     "scripts": {
         "prebuild": "node scripts/generate-sdk-info.mjs",
         "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
-        "build": "npm run clean && tsc && tsc -p tsconfig.cjs.json && node -e \"require('fs').writeFileSync('dist/cjs/package.json','{\\\"type\\\":\\\"commonjs\\\"}\\n')\"",
+        "build": "npm run clean && node node_modules/@typescript/native/bin/tsc && node node_modules/@typescript/native/bin/tsc -p tsconfig.cjs.json && node -e \"require('fs').writeFileSync('dist/cjs/package.json','{\\\"type\\\":\\\"commonjs\\\"}\\n')\"",
         "prepack": "npm run build",
         "smoke": "node --input-type=module -e \"import { ConnectorClientBase } from './dist/esm/azureConnectors/index.js'; console.log('ESM OK:', ConnectorClientBase.name)\" && node -e \"const sdk = require('./dist/cjs/azureConnectors/index.js'); console.log('CJS OK:', Object.keys(sdk).length, 'exports')\"",
         "pretest": "npm run build",
         "test": "jest --config config/jest.config.cjs --verbose",
-        "typecheck": "tsc --noEmit",
-        "typecheck:samples": "tsc -p samples/tsconfig.json --noEmit",
+        "typecheck": "node node_modules/@typescript/native/bin/tsc --noEmit",
+        "typecheck:samples": "node node_modules/@typescript/native/bin/tsc -p samples/tsconfig.json --noEmit",
         "lint": "eslint --config config/eslint.config.cjs src/",
         "docs:build": "typedoc && node scripts/validate-api-docs.mjs",
         "docs:test": "node --test scripts/validate-api-docs.test.mjs",
@@ -79,12 +79,13 @@
     "devDependencies": {
         "@types/jest": "^30.0.0",
         "@types/node": "^26.6.5",
+        "@typescript/native": "npm:typescript@^7.1.2",
         "eslint": "^10.13.0",
         "jest": "^30.3.0",
         "markdownlint-cli2": "^0.25.0",
         "ts-jest": "^29.4.15",
         "typedoc": "^0.28.20",
-        "typescript": "^6.0.3",
+        "typescript": "npm:@typescript/typescript6@^6.0.2",
         "typescript-eslint": "^8.71.2"
     },
     "engines": {
